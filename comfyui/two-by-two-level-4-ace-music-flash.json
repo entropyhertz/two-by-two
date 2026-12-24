@@ -1,0 +1,1412 @@
+{
+ "id": "3885f638-7874-5069-8d1c-6bced3745cb3",
+ "revision": 0,
+ "last_node_id": 23,
+ "last_link_id": 29,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    -900,
+    -30
+   ],
+   "size": [
+    540,
+    430
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "inputs": [],
+   "outputs": [],
+   "title": "Start here",
+   "widgets_values": [
+    "# Two by Two, Level 4, 64 bars at 150 BPM\n\nMost prompts let the model invent the tune. Here the tune is written first and ACE Music Flash only performs it.\n\n1. Get the model (note below).\n2. Press **Run**. The audio lands in `output/audio`.\n3. If notes wander, roll **Performance seed**. If the notes are right and the sound is not, roll **Sound seed**.\n\n**What to expect.** The score is a strong guide, not a MIDI player. Compare the result with the tab: some notes will differ. Start with the Level 1 file if you are new to this: slow eighth notes are much easier for the model than 1,024 fast ones.\n\n**Then play it yourself.** Tab, recordings and MIDI for four levels are free in the same pack. That is the point of the piece.\n\nBuilt on the official ComfyUI template. Core nodes only, nothing to install."
+   ],
+   "widgets_values_named": {
+    "text": "# Two by Two, Level 4, 64 bars at 150 BPM\n\nMost prompts let the model invent the tune. Here the tune is written first and ACE Music Flash only performs it.\n\n1. Get the model (note below).\n2. Press **Run**. The audio lands in `output/audio`.\n3. If notes wander, roll **Performance seed**. If the notes are right and the sound is not, roll **Sound seed**.\n\n**What to expect.** The score is a strong guide, not a MIDI player. Compare the result with the tab: some notes will differ. Start with the Level 1 file if you are new to this: slow eighth notes are much easier for the model than 1,024 fast ones.\n\n**Then play it yourself.** Tab, recordings and MIDI for four levels are free in the same pack. That is the point of the piece.\n\nBuilt on the official ComfyUI template. Core nodes only, nothing to install."
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 2,
+   "type": "MarkdownNote",
+   "pos": [
+    -900,
+    450
+   ],
+   "size": [
+    540,
+    260
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "inputs": [],
+   "outputs": [],
+   "title": "Model files",
+   "widgets_values": [
+    "## Needed\n\n[ace_music_v1_flash_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors) (6.92 GB)\n\n## Only for group 5\n\n[yue2_3b_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/YuE2/resolve/main/checkpoints/yue2_3b_int8_convrot.safetensors) (3.69 GB)\n\nBoth go in `ComfyUI/models/checkpoints`.\n\nPlease update ComfyUI first: the YuE2 link for ACE codes arrived in the middle of December 2026."
+   ],
+   "widgets_values_named": {
+    "text": "## Needed\n\n[ace_music_v1_flash_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors) (6.92 GB)\n\n## Only for group 5\n\n[yue2_3b_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/YuE2/resolve/main/checkpoints/yue2_3b_int8_convrot.safetensors) (3.69 GB)\n\nBoth go in `ComfyUI/models/checkpoints`.\n\nPlease update ComfyUI first: the YuE2 link for ACE codes arrived in the middle of December 2026."
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 3,
+   "type": "MarkdownNote",
+   "pos": [
+    -900,
+    760
+   ],
+   "size": [
+    540,
+    470
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "inputs": [],
+   "outputs": [],
+   "title": "Bring your own tune",
+   "widgets_values": [
+    "# Your own score\n\nReplace **Score** and **Plan**, and change key and tempo in **Caption**. Rules that Flash's ABC follows:\n\n- Keep the first seven lines as they are. Change only `Q:` (tempo), and `K:` (key) on the line after them.\n- `L:1/16`: one unit is a sixteenth note. Lengths: 1, 2, 3, 4, 6, 8, 12, 16.\n- Two voices, always in this order: `V: Vocal`, then `V: Ins`. Same bars in both, at most four bars a line.\n- For an instrumental, `Vocal` holds rests with the chord names in quotes, `\"Em\"z16|`, and `Ins` holds the notes.\n- One note at a time.\n- `C,` is an octave below `C`, `c` an octave above.\n- A sharp or flat lasts to the bar line, in every octave. Write `=` to cancel it.\n- Section lines are optional: `% intro`, `% verse`, `% chorus`, `% bridge`, `% interlude`, `% outro`.\n\nIn **Plan**, keep `bpm`, `keyscale` and `timesignature` equal to the score."
+   ],
+   "widgets_values_named": {
+    "text": "# Your own score\n\nReplace **Score** and **Plan**, and change key and tempo in **Caption**. Rules that Flash's ABC follows:\n\n- Keep the first seven lines as they are. Change only `Q:` (tempo), and `K:` (key) on the line after them.\n- `L:1/16`: one unit is a sixteenth note. Lengths: 1, 2, 3, 4, 6, 8, 12, 16.\n- Two voices, always in this order: `V: Vocal`, then `V: Ins`. Same bars in both, at most four bars a line.\n- For an instrumental, `Vocal` holds rests with the chord names in quotes, `\"Em\"z16|`, and `Ins` holds the notes.\n- One note at a time.\n- `C,` is an octave below `C`, `c` an octave above.\n- A sharp or flat lasts to the bar line, in every octave. Write `=` to cancel it.\n- Section lines are optional: `% intro`, `% verse`, `% chorus`, `% bridge`, `% interlude`, `% outro`.\n\nIn **Plan**, keep `bpm`, `keyscale` and `timesignature` equal to the score."
+   },
+   "color": "#222",
+   "bgcolor": "#000"
+  },
+  {
+   "id": 4,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    -300,
+    40
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple",
+    "models": [
+     {
+      "name": "ace_music_v1_flash_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors",
+      "hash": "488199ccb20e60b094a89b4f0a1e3a1d490a474e82eafe81ccb7c8baaa7fa71f",
+      "hash_type": "SHA256",
+      "directory": "checkpoints"
+     }
+    ]
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      9
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 1,
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 2,
+     "links": [
+      15
+     ]
+    }
+   ],
+   "widgets_values": [
+    "ace_music_v1_flash_int8_convrot.safetensors"
+   ],
+   "widgets_values_named": {
+    "ckpt_name": "ace_music_v1_flash_int8_convrot.safetensors"
+   },
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 5,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    -300,
+    300
+   ],
+   "size": [
+    440,
+    250
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      2,
+      19
+     ]
+    }
+   ],
+   "title": "Caption: how it should sound",
+   "widgets_values": [
+    "A solo electric guitar study in the spirit of a Bach invention, 150 BPM, 4/4, E minor, instrumental, no vocals.\nOne clean hollow-body electric guitar, alone from the first note to the last. Every note is picked, in even sixteenth notes: a single melodic line that sounds like two voices answering each other.\nIt starts in E minor, travels through other minor keys and comes home to a low open E.\nProduction: dry and close, warm neck pickup, clear pick attack, a little small-room reverb. No drums, no bass, no other instruments."
+   ],
+   "widgets_values_named": {
+    "value": "A solo electric guitar study in the spirit of a Bach invention, 150 BPM, 4/4, E minor, instrumental, no vocals.\nOne clean hollow-body electric guitar, alone from the first note to the last. Every note is picked, in even sixteenth notes: a single melodic line that sounds like two voices answering each other.\nIt starts in E minor, travels through other minor keys and comes home to a low open E.\nProduction: dry and close, warm neck pickup, clear pick attack, a little small-room reverb. No drums, no bass, no other instruments."
+   }
+  },
+  {
+   "id": 6,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    -300,
+    590
+   ],
+   "size": [
+    440,
+    620
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      6
+     ]
+    }
+   ],
+   "title": "Score: the notes (ABC)",
+   "widgets_values": [
+    "X:1\nT:\nM:4/4\nL:1/16\nQ:1/4=150\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:Em\n% intro\nV: Vocal\n\"Em\"z16|\"F#m7b5\"z6\"D7\"z8z2|\"G\"z6\"Am\"z6\"Em\"z4|\"F#m7b5\"z8\"B7\"z8|\nV: Ins\nB^ABGEFGFGE^C^DEG=AB|cBcAF^GA=GAFD=F^FGA^A|B^ABGF^G=A=GECEFGFGE|FECA,F,A,CB,^DFAGF^DB,^D|\nV: Vocal\n\"Em\"z6\"G\"z6\"E7\"z4|\"Am\"z6\"C\"z6\"A7\"z4|\"B7\"z16|\"Em\"z16|\nV: Ins\nEFEGBAGAGBdcBcB^G|ABAcedcdcegfefe^c|^de^dcABcBcAFGAGF^D|E^DB,^A,B,G,E,^D,E,G,B,=A,G,F,E,=F,|\n% verse\nV: Vocal\nK:Bm\n\"Bm\"z6\"G\"z6\"Bm\"z4|\"C#m7b5\"z6\"A7\"z8z2|\"D\"z6\"A7\"z6\"Em7b5\"z4|\"F#7\"z16|\nV: Ins\nK:Bm\nF,E,DCDB,D,C,B,^A,B,G,B,,C,E,F,|G,F,E^DECE,=D,C=C^CA,C,D,E,=F,|F,E,F=F^FDE,F,GFECD,E,G,^A,|C,B,,G,F,ECB,G,^A,,C,E,F,^A,CEF|\nV: Vocal\nK:G\n\"G\"z6\"Em\"z6\"G\"z4|\"Am\"z6\"F#m7b5\"z8z2|\"G\"z8\"D7\"z8|\"G\"z4\"E7\"z12|\nV: Ins\nK:G\nd^cdBGAB^ABGEFGB=cd|e^decABcBcAF^GABc^c|d^cdBD^CDB,=cBcACB,CA,|B^ABGB,^A,B,^G,E,F,^G,B,DCB,^G,|\n% interlude\nV: Vocal\nK:Am\n\"Am\"z16|\"Am\"z4\"Dm\"z6\"E7\"z6|\nV: Ins\nK:Am\nA,,C,E,D,EFECC,D,CDCA,E,D,|A,B,E,F,FGFDF,E,DEDB,D,C,|\nV: Vocal\nK:Dm\n\"E7\"z2\"A7\"z2\"Dm\"z12|\"Dm\"z4\"Gm\"z6\"A7\"z6|\"Dm\"z4\"C#7\"z12|\nV: Ins\nK:Dm\n=B,^G,=G,A,A_BAFA,G,FGFDF,G,|DEA,B,BcBGB,A,GAE^CG^G|AFDF^GF^CF=B,^CF^G=B^GF^C|\nV: Vocal\nK:F#m\n\"F#m\"z16|\"D\"z12\"D7\"z4|\"G#7\"z16|\nV: Ins\nK:F#m\nF,A,=C^CFAc=c^cAF=F^FECA,|D,F,G,A,DFAGAFDCD=CA,F,|G,=CD^DFG=cAGF^DFAF^D=C|\nV: Vocal\nK:C#m\n\"C#m\"z4\"G#m\"z4\"F#m\"z4\"E\"z4|\"B7\"z4\"C#m\"z4\"G#7\"z8|\"C#m\"z6\"Ab\"z6\"Eb7\"z4|z2\"Ab\"z6\"Eb7\"z8|\nV: Ins\nK:C#m\nC=CGAB,^CAGA,B,GFG,A,FE|F,G,EDE,F,DCD,E,C=CG,F,D=C|CDEFGA=C_D_E=F=G_A_B,=C_D_E|=F=G_A,_B,=C_D_E=F=G,_A,_B,=C_D_E_d=d|\nV: Vocal\nK:Ab\n\"Ab\"z16|\"Db\"z6\"Bbm\"z8z2|\"Ab\"z6\"Eb7\"z6\"Ab\"z4|\"Eb7\"z16|\nV: Ins\nK:Ab\ne=decC_Dc=BcADEAGE=E|f=efdF_EdcdBDCB=ABd|e=decEF_dcdBFGc=BA=A|B=ABGEFGFEDB,CDB,G,B,|\n% bridge\nV: Vocal\nK:Ebm\n\"Ebm\"z16|\"Fm7b5\"z8\"Db7\"z8|\"Bb7\"z16|\"F7\"z16|\nV: Ins\nK:Ebm\n=A,B,G,F,E,=E,F,G,_E,=D,=B,,^C,=D,E,_A,=A,|B,CA,=G,F,_G,=G,A,F,=E,^C,=D,=E,F,=G,A,|=A,B,=G,_A,F,_G,=E,F,^C,=D,=E,F,=G,A,=A,B,|=B,=C=DE=EF^G=A=B=c=d_e=c_d=e_g|\nV: Vocal\nK:Bbm\n\"Bbm\"z8z2\"Cm7b5\"z6|\"F7\"z8z2\"Bbm\"z6|\"Bbm\"z6\"Gb\"z4\"F7\"z6|\"Ebm\"z8z2\"C7\"z6|\nV: Ins\nK:Bbm\nf=efdcdB=ABcgfg_e=de|c=Bc=df=ef_e=de_dcd_B=AB|F=EFDB,DCDB,G,B,=A,B,C_EF|GFGECE=DE_DB,=G,B,CD=E=G|\nV: Vocal\nK:Fm\n\"Fm\"z6z\"Db\"z8z|\"C7\"z16|\"Fm\"z12\"G7\"z4|\nV: Ins\nK:Fm\nc=BcAF=EFAGAFDCDCA,|=E,G,=A,B,D=EGBdcBG=EFG=E|c=Bc_B=AB_AGAF=EF=D=B,=D^F|\nV: Vocal\nK:Cm\n\"Cm\"z6\"Ab\"z8z2|\"Dm7b5\"z6\"G7\"z8z2|\"Eb\"z6\"Fm\"z8z2|\"G7\"z16|\nV: Ins\nK:Cm\nG,F,EDECE,D,C=B,CA,C,D,F,G,|A,G,F=EFDF,_E,D^CD=B,D,E,F,^F,|G,F,G^FGE=F,G,AGAFE,F,G,A,|D,F,^F,G,=B,D=FA=BAGFD=B,D^F|\nV: Vocal\n\"Cm\"z4\"B7\"z12|\nV: Ins\nGECE^F^D=B,^D=A,=B,^D^F=A^F^D=B,|\n% chorus\nV: Vocal\nK:Em\n\"B7\"z16|\"B7\"z16|\"B7\"z16|\"B7\"z8\"B7\"z8|\nV: Ins\nK:Em\n^D,F,A,C^D=DCA,F,A,C^DF=F^DC|A,C^DFA^GF^DC^DFAcBAF|^DFAc^d=dcAFAc^df=f^dc|Ac^dfa^gf^dB^d=gf^dga^a|\nV: Vocal\n\"Em\"z16|\"F#m7b5\"z6\"D7\"z8z2|\"G\"z6\"Am\"z6\"Em\"z4|\"F#m7b5\"z8\"B7\"z8|\nV: Ins\nb^abgefgfge^c^deg=ab|c'bc'af^ga=gafd=f^fga^a|b^abgf^g=a=gecefgfge|fecAFAcB^dfagf^dBA|\nV: Vocal\n\"Em\"z6\"F#dim\"z6\"G\"z4|z2\"Am\"z6\"B\"z6\"C\"z2|z4\"D\"z6\"Em\"z6|\"F#dim\"z6\"B7\"z8z2|\nV: Ins\nB,A,G,F,E,D,CB,A,G,F,E,DCB,A,|G,F,EDCB,A,G,FE^DCB,A,GF|E^DCB,AGFE=DCBAGFED|cBAGFE^dcBAGFCA,F,^A,|\n% outro\nV: Vocal\n\"Em\"z16|\"Am\"z6\"F#m7b5\"z8z2|\"Em\"z6\"B7\"z8z2|\"Em\"z16|\nV: Ins\nB^ABGG,=A,GFB,A,GEE^DG,B,|cBcAE,G,AGCB,AFFEA,B,|B^ABGF,=A,cAF^DCA,F,A,B,^D|E^DECB,^A,B,G,E,^D,E,C,B,,G,,=F,,E,,|\n"
+   ],
+   "widgets_values_named": {
+    "value": "X:1\nT:\nM:4/4\nL:1/16\nQ:1/4=150\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:Em\n% intro\nV: Vocal\n\"Em\"z16|\"F#m7b5\"z6\"D7\"z8z2|\"G\"z6\"Am\"z6\"Em\"z4|\"F#m7b5\"z8\"B7\"z8|\nV: Ins\nB^ABGEFGFGE^C^DEG=AB|cBcAF^GA=GAFD=F^FGA^A|B^ABGF^G=A=GECEFGFGE|FECA,F,A,CB,^DFAGF^DB,^D|\nV: Vocal\n\"Em\"z6\"G\"z6\"E7\"z4|\"Am\"z6\"C\"z6\"A7\"z4|\"B7\"z16|\"Em\"z16|\nV: Ins\nEFEGBAGAGBdcBcB^G|ABAcedcdcegfefe^c|^de^dcABcBcAFGAGF^D|E^DB,^A,B,G,E,^D,E,G,B,=A,G,F,E,=F,|\n% verse\nV: Vocal\nK:Bm\n\"Bm\"z6\"G\"z6\"Bm\"z4|\"C#m7b5\"z6\"A7\"z8z2|\"D\"z6\"A7\"z6\"Em7b5\"z4|\"F#7\"z16|\nV: Ins\nK:Bm\nF,E,DCDB,D,C,B,^A,B,G,B,,C,E,F,|G,F,E^DECE,=D,C=C^CA,C,D,E,=F,|F,E,F=F^FDE,F,GFECD,E,G,^A,|C,B,,G,F,ECB,G,^A,,C,E,F,^A,CEF|\nV: Vocal\nK:G\n\"G\"z6\"Em\"z6\"G\"z4|\"Am\"z6\"F#m7b5\"z8z2|\"G\"z8\"D7\"z8|\"G\"z4\"E7\"z12|\nV: Ins\nK:G\nd^cdBGAB^ABGEFGB=cd|e^decABcBcAF^GABc^c|d^cdBD^CDB,=cBcACB,CA,|B^ABGB,^A,B,^G,E,F,^G,B,DCB,^G,|\n% interlude\nV: Vocal\nK:Am\n\"Am\"z16|\"Am\"z4\"Dm\"z6\"E7\"z6|\nV: Ins\nK:Am\nA,,C,E,D,EFECC,D,CDCA,E,D,|A,B,E,F,FGFDF,E,DEDB,D,C,|\nV: Vocal\nK:Dm\n\"E7\"z2\"A7\"z2\"Dm\"z12|\"Dm\"z4\"Gm\"z6\"A7\"z6|\"Dm\"z4\"C#7\"z12|\nV: Ins\nK:Dm\n=B,^G,=G,A,A_BAFA,G,FGFDF,G,|DEA,B,BcBGB,A,GAE^CG^G|AFDF^GF^CF=B,^CF^G=B^GF^C|\nV: Vocal\nK:F#m\n\"F#m\"z16|\"D\"z12\"D7\"z4|\"G#7\"z16|\nV: Ins\nK:F#m\nF,A,=C^CFAc=c^cAF=F^FECA,|D,F,G,A,DFAGAFDCD=CA,F,|G,=CD^DFG=cAGF^DFAF^D=C|\nV: Vocal\nK:C#m\n\"C#m\"z4\"G#m\"z4\"F#m\"z4\"E\"z4|\"B7\"z4\"C#m\"z4\"G#7\"z8|\"C#m\"z6\"Ab\"z6\"Eb7\"z4|z2\"Ab\"z6\"Eb7\"z8|\nV: Ins\nK:C#m\nC=CGAB,^CAGA,B,GFG,A,FE|F,G,EDE,F,DCD,E,C=CG,F,D=C|CDEFGA=C_D_E=F=G_A_B,=C_D_E|=F=G_A,_B,=C_D_E=F=G,_A,_B,=C_D_E_d=d|\nV: Vocal\nK:Ab\n\"Ab\"z16|\"Db\"z6\"Bbm\"z8z2|\"Ab\"z6\"Eb7\"z6\"Ab\"z4|\"Eb7\"z16|\nV: Ins\nK:Ab\ne=decC_Dc=BcADEAGE=E|f=efdF_EdcdBDCB=ABd|e=decEF_dcdBFGc=BA=A|B=ABGEFGFEDB,CDB,G,B,|\n% bridge\nV: Vocal\nK:Ebm\n\"Ebm\"z16|\"Fm7b5\"z8\"Db7\"z8|\"Bb7\"z16|\"F7\"z16|\nV: Ins\nK:Ebm\n=A,B,G,F,E,=E,F,G,_E,=D,=B,,^C,=D,E,_A,=A,|B,CA,=G,F,_G,=G,A,F,=E,^C,=D,=E,F,=G,A,|=A,B,=G,_A,F,_G,=E,F,^C,=D,=E,F,=G,A,=A,B,|=B,=C=DE=EF^G=A=B=c=d_e=c_d=e_g|\nV: Vocal\nK:Bbm\n\"Bbm\"z8z2\"Cm7b5\"z6|\"F7\"z8z2\"Bbm\"z6|\"Bbm\"z6\"Gb\"z4\"F7\"z6|\"Ebm\"z8z2\"C7\"z6|\nV: Ins\nK:Bbm\nf=efdcdB=ABcgfg_e=de|c=Bc=df=ef_e=de_dcd_B=AB|F=EFDB,DCDB,G,B,=A,B,C_EF|GFGECE=DE_DB,=G,B,CD=E=G|\nV: Vocal\nK:Fm\n\"Fm\"z6z\"Db\"z8z|\"C7\"z16|\"Fm\"z12\"G7\"z4|\nV: Ins\nK:Fm\nc=BcAF=EFAGAFDCDCA,|=E,G,=A,B,D=EGBdcBG=EFG=E|c=Bc_B=AB_AGAF=EF=D=B,=D^F|\nV: Vocal\nK:Cm\n\"Cm\"z6\"Ab\"z8z2|\"Dm7b5\"z6\"G7\"z8z2|\"Eb\"z6\"Fm\"z8z2|\"G7\"z16|\nV: Ins\nK:Cm\nG,F,EDECE,D,C=B,CA,C,D,F,G,|A,G,F=EFDF,_E,D^CD=B,D,E,F,^F,|G,F,G^FGE=F,G,AGAFE,F,G,A,|D,F,^F,G,=B,D=FA=BAGFD=B,D^F|\nV: Vocal\n\"Cm\"z4\"B7\"z12|\nV: Ins\nGECE^F^D=B,^D=A,=B,^D^F=A^F^D=B,|\n% chorus\nV: Vocal\nK:Em\n\"B7\"z16|\"B7\"z16|\"B7\"z16|\"B7\"z8\"B7\"z8|\nV: Ins\nK:Em\n^D,F,A,C^D=DCA,F,A,C^DF=F^DC|A,C^DFA^GF^DC^DFAcBAF|^DFAc^d=dcAFAc^df=f^dc|Ac^dfa^gf^dB^d=gf^dga^a|\nV: Vocal\n\"Em\"z16|\"F#m7b5\"z6\"D7\"z8z2|\"G\"z6\"Am\"z6\"Em\"z4|\"F#m7b5\"z8\"B7\"z8|\nV: Ins\nb^abgefgfge^c^deg=ab|c'bc'af^ga=gafd=f^fga^a|b^abgf^g=a=gecefgfge|fecAFAcB^dfagf^dBA|\nV: Vocal\n\"Em\"z6\"F#dim\"z6\"G\"z4|z2\"Am\"z6\"B\"z6\"C\"z2|z4\"D\"z6\"Em\"z6|\"F#dim\"z6\"B7\"z8z2|\nV: Ins\nB,A,G,F,E,D,CB,A,G,F,E,DCB,A,|G,F,EDCB,A,G,FE^DCB,A,GF|E^DCB,AGFE=DCBAGFED|cBAGFE^dcBAGFCA,F,^A,|\n% outro\nV: Vocal\n\"Em\"z16|\"Am\"z6\"F#m7b5\"z8z2|\"Em\"z6\"B7\"z8z2|\"Em\"z16|\nV: Ins\nB^ABGG,=A,GFB,A,GEE^DG,B,|cBcAE,G,AGCB,AFFEA,B,|B^ABGF,=A,cAF^DCA,F,A,B,^D|E^DECB,^A,B,G,E,^D,E,C,B,,G,,=F,,E,,|\n"
+   }
+  },
+  {
+   "id": 7,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    -300,
+    1250
+   ],
+   "size": [
+    440,
+    220
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": [
+      5
+     ]
+    }
+   ],
+   "title": "Plan: tempo, key, length",
+   "widgets_values": [
+    "bpm: 150\ncaption: \"Solo clean electric guitar study in the style of a Bach invention, 150 BPM, E minor, one guitar alone, even picked sixteenth notes, no drums, no bass, no vocals\"\nduration: 104\nkeyscale: E minor\nlanguage: unknown\ntimesignature: 4"
+   ],
+   "widgets_values_named": {
+    "value": "bpm: 150\ncaption: \"Solo clean electric guitar study in the style of a Bach invention, 150 BPM, E minor, one guitar alone, even picked sixteenth notes, no drums, no bass, no vocals\"\nduration: 104\nkeyscale: E minor\nlanguage: unknown\ntimesignature: 4"
+   }
+  },
+  {
+   "id": 8,
+   "type": "PrimitiveFloat",
+   "pos": [
+    -300,
+    1510
+   ],
+   "size": [
+    440,
+    80
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "PrimitiveFloat"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "slot_index": 0,
+     "links": [
+      3
+     ]
+    }
+   ],
+   "title": "Maximum length (seconds)",
+   "widgets_values": [
+    108
+   ],
+   "widgets_values_named": {
+    "value": 108
+   }
+  },
+  {
+   "id": 9,
+   "type": "SeedNode",
+   "pos": [
+    -300,
+    1730
+   ],
+   "size": [
+    440,
+    90
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SeedNode"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "seed",
+     "type": "INT",
+     "slot_index": 0,
+     "links": [
+      4
+     ]
+    }
+   ],
+   "title": "Performance seed (which notes, which feel)",
+   "widgets_values": [
+    1685,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "seed": 1685,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 10,
+   "type": "SeedNode",
+   "pos": [
+    -300,
+    1870
+   ],
+   "size": [
+    440,
+    90
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SeedNode"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "seed",
+     "type": "INT",
+     "slot_index": 0,
+     "links": [
+      10,
+      23
+     ]
+    }
+   ],
+   "title": "Sound seed (the waveform)",
+   "widgets_values": [
+    1750,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "seed": 1750,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 11,
+   "type": "TextEncodeAceMusicFlash",
+   "pos": [
+    300,
+    40
+   ],
+   "size": [
+    460,
+    690
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "TextEncodeAceMusicFlash"
+   },
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1
+    },
+    {
+     "name": "caption",
+     "type": "STRING",
+     "widget": {
+      "name": "caption"
+     },
+     "link": 2
+    },
+    {
+     "name": "duration",
+     "type": "FLOAT",
+     "widget": {
+      "name": "duration"
+     },
+     "link": 3
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": 4
+    },
+    {
+     "name": "plan_mode.plan",
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "plan_mode.plan"
+     },
+     "link": 5
+    },
+    {
+     "name": "abc",
+     "shape": 7,
+     "type": "STRING",
+     "widget": {
+      "name": "abc"
+     },
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      8,
+      11,
+      18
+     ]
+    },
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "slot_index": 1,
+     "links": [
+      7
+     ]
+    }
+   ],
+   "widgets_values": [
+    "",
+    "",
+    31,
+    7,
+    "fixed",
+    false,
+    "use supplied plan",
+    "",
+    "",
+    1,
+    100,
+    0.95,
+    1.2,
+    50,
+    0.7,
+    30,
+    0.9,
+    1.005,
+    100,
+    2
+   ],
+   "widgets_values_named": {
+    "caption": "",
+    "lyrics": "",
+    "duration": 31,
+    "seed": 7,
+    "control_after_generate": "fixed",
+    "use_abc": false,
+    "plan_mode": "use supplied plan",
+    "plan_mode.plan": "",
+    "abc": "",
+    "music_temperature": 1,
+    "music_top_k": 100,
+    "music_top_p": 0.95,
+    "music_repetition_penalty": 1.2,
+    "music_penalty_window": 50,
+    "abc_temperature": 0.7,
+    "abc_top_k": 30,
+    "abc_top_p": 0.9,
+    "abc_repetition_penalty": 1.005,
+    "abc_penalty_window": 100,
+    "loop_depth": 2
+   },
+   "showAdvanced": false
+  },
+  {
+   "id": 12,
+   "type": "EmptyAceMusicFlashLatentAudio",
+   "pos": [
+    860,
+    40
+   ],
+   "size": [
+    360,
+    110
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "EmptyAceMusicFlashLatentAudio"
+   },
+   "inputs": [
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "widget": {
+      "name": "seconds"
+     },
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      13
+     ]
+    }
+   ],
+   "widgets_values": [
+    31,
+    1
+   ],
+   "widgets_values_named": {
+    "seconds": 31,
+    "batch_size": 1
+   }
+  },
+  {
+   "id": 13,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    860,
+    200
+   ],
+   "size": [
+    360,
+    60
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ConditioningZeroOut"
+   },
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "type": "KSampler",
+   "pos": [
+    860,
+    310
+   ],
+   "size": [
+    360,
+    300
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 9
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": 10
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 11
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 12
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      14
+     ]
+    }
+   ],
+   "widgets_values": [
+    7,
+    "fixed",
+    15,
+    1,
+    "ab3",
+    "simple",
+    1
+   ],
+   "widgets_values_named": {
+    "seed": 7,
+    "control_after_generate": "fixed",
+    "steps": 15,
+    "cfg": 1,
+    "sampler_name": "ab3",
+    "scheduler": "simple",
+    "denoise": 1
+   }
+  },
+  {
+   "id": 15,
+   "type": "VAEDecodeAudio",
+   "pos": [
+    1320,
+    40
+   ],
+   "size": [
+    300,
+    70
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "VAEDecodeAudio"
+   },
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 14
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "slot_index": 0,
+     "links": [
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "type": "SaveAudioAdvanced",
+   "pos": [
+    1320,
+    170
+   ],
+   "size": [
+    520,
+    190
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SaveAudioAdvanced"
+   },
+   "inputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "widgets_values": [
+    "audio/two_by_two_level_4_ace",
+    "flac"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "audio/two_by_two_level_4_ace",
+    "format": "flac"
+   }
+  },
+  {
+   "id": 17,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    300,
+    940
+   ],
+   "size": [
+    460,
+    110
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 2,
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      22
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "slot_index": 1,
+     "links": [
+      17
+     ]
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 2,
+     "links": [
+      28
+     ]
+    }
+   ],
+   "widgets_values": [
+    "yue2_3b_int8_convrot.safetensors"
+   ],
+   "widgets_values_named": {
+    "ckpt_name": "yue2_3b_int8_convrot.safetensors"
+   },
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 18,
+   "type": "YuE2EncodeAceMusicFlashAudioCodes",
+   "pos": [
+    300,
+    1110
+   ],
+   "size": [
+    460,
+    170
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 2,
+   "properties": {
+    "Node name for S&R": "YuE2EncodeAceMusicFlashAudioCodes"
+   },
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 17
+    },
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 18
+    },
+    {
+     "name": "style",
+     "type": "STRING",
+     "widget": {
+      "name": "style"
+     },
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      21,
+      24
+     ]
+    },
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "slot_index": 1,
+     "links": [
+      20
+     ]
+    }
+   ],
+   "widgets_values": [
+    "",
+    ""
+   ],
+   "widgets_values_named": {
+    "style": "",
+    "lyrics": ""
+   }
+  },
+  {
+   "id": 19,
+   "type": "EmptyYuE2LatentAudio",
+   "pos": [
+    860,
+    940
+   ],
+   "size": [
+    360,
+    90
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 2,
+   "properties": {
+    "Node name for S&R": "EmptyYuE2LatentAudio"
+   },
+   "inputs": [
+    {
+     "name": "seconds",
+     "type": "FLOAT",
+     "widget": {
+      "name": "seconds"
+     },
+     "link": 20
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      26
+     ]
+    }
+   ],
+   "widgets_values": [
+    120,
+    1
+   ],
+   "widgets_values_named": {
+    "seconds": 120,
+    "batch_size": 1
+   }
+  },
+  {
+   "id": 20,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    860,
+    1080
+   ],
+   "size": [
+    360,
+    60
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 2,
+   "properties": {
+    "Node name for S&R": "ConditioningZeroOut"
+   },
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 21
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "slot_index": 0,
+     "links": [
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "type": "KSampler",
+   "pos": [
+    860,
+    1190
+   ],
+   "size": [
+    360,
+    300
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 2,
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 22
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": 23
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 24
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 25
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 26
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      27
+     ]
+    }
+   ],
+   "widgets_values": [
+    42,
+    "fixed",
+    32,
+    1,
+    "dpm_2",
+    "sgm_uniform",
+    1
+   ],
+   "widgets_values_named": {
+    "seed": 42,
+    "control_after_generate": "fixed",
+    "steps": 32,
+    "cfg": 1,
+    "sampler_name": "dpm_2",
+    "scheduler": "sgm_uniform",
+    "denoise": 1
+   }
+  },
+  {
+   "id": 22,
+   "type": "VAEDecodeAudio",
+   "pos": [
+    1320,
+    940
+   ],
+   "size": [
+    300,
+    70
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 2,
+   "properties": {
+    "Node name for S&R": "VAEDecodeAudio"
+   },
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 27
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 28
+    }
+   ],
+   "outputs": [
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "slot_index": 0,
+     "links": [
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "type": "SaveAudioAdvanced",
+   "pos": [
+    1320,
+    1070
+   ],
+   "size": [
+    520,
+    190
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 2,
+   "properties": {
+    "Node name for S&R": "SaveAudioAdvanced"
+   },
+   "inputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 29
+    }
+   ],
+   "outputs": [
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "widgets_values": [
+    "audio/two_by_two_level_4_yue2",
+    "flac"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "audio/two_by_two_level_4_yue2",
+    "format": "flac"
+   }
+  }
+ ],
+ "links": [
+  [
+   1,
+   4,
+   1,
+   11,
+   0,
+   "CLIP"
+  ],
+  [
+   2,
+   5,
+   0,
+   11,
+   1,
+   "STRING"
+  ],
+  [
+   3,
+   8,
+   0,
+   11,
+   2,
+   "FLOAT"
+  ],
+  [
+   4,
+   9,
+   0,
+   11,
+   3,
+   "INT"
+  ],
+  [
+   5,
+   7,
+   0,
+   11,
+   4,
+   "STRING"
+  ],
+  [
+   6,
+   6,
+   0,
+   11,
+   5,
+   "STRING"
+  ],
+  [
+   7,
+   11,
+   1,
+   12,
+   0,
+   "FLOAT"
+  ],
+  [
+   8,
+   11,
+   0,
+   13,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   4,
+   0,
+   14,
+   0,
+   "MODEL"
+  ],
+  [
+   10,
+   10,
+   0,
+   14,
+   1,
+   "INT"
+  ],
+  [
+   11,
+   11,
+   0,
+   14,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   12,
+   13,
+   0,
+   14,
+   3,
+   "CONDITIONING"
+  ],
+  [
+   13,
+   12,
+   0,
+   14,
+   4,
+   "LATENT"
+  ],
+  [
+   14,
+   14,
+   0,
+   15,
+   0,
+   "LATENT"
+  ],
+  [
+   15,
+   4,
+   2,
+   15,
+   1,
+   "VAE"
+  ],
+  [
+   16,
+   15,
+   0,
+   16,
+   0,
+   "AUDIO"
+  ],
+  [
+   17,
+   17,
+   1,
+   18,
+   0,
+   "CLIP"
+  ],
+  [
+   18,
+   11,
+   0,
+   18,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   19,
+   5,
+   0,
+   18,
+   2,
+   "STRING"
+  ],
+  [
+   20,
+   18,
+   1,
+   19,
+   0,
+   "FLOAT"
+  ],
+  [
+   21,
+   18,
+   0,
+   20,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   22,
+   17,
+   0,
+   21,
+   0,
+   "MODEL"
+  ],
+  [
+   23,
+   10,
+   0,
+   21,
+   1,
+   "INT"
+  ],
+  [
+   24,
+   18,
+   0,
+   21,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   25,
+   20,
+   0,
+   21,
+   3,
+   "CONDITIONING"
+  ],
+  [
+   26,
+   19,
+   0,
+   21,
+   4,
+   "LATENT"
+  ],
+  [
+   27,
+   21,
+   0,
+   22,
+   0,
+   "LATENT"
+  ],
+  [
+   28,
+   17,
+   2,
+   22,
+   1,
+   "VAE"
+  ],
+  [
+   29,
+   22,
+   0,
+   23,
+   0,
+   "AUDIO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1 · Model",
+   "bounding": [
+    -330,
+    -40,
+    500,
+    220
+   ],
+   "color": "#444",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2 · The study: what to play",
+   "bounding": [
+    -330,
+    220,
+    500,
+    1400
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3 · Two seeds",
+   "bounding": [
+    -330,
+    1650,
+    500,
+    350
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4 · ACE Music Flash performs the score",
+   "bounding": [
+    270,
+    -40,
+    1600,
+    800
+   ],
+   "color": "#444",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "5 · Optional: the same performance through YuE2 (right-click this title, Set Group Nodes to Always)",
+   "bounding": [
+    270,
+    860,
+    1600,
+    680
+   ],
+   "color": "#653",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.42,
+   "offset": [
+    1080,
+    130
+   ]
+  }
+ },
+ "version": 0.4
+}

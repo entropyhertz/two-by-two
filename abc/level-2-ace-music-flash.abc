@@ -1,0 +1,28 @@
+X:1
+T:
+M:4/4
+L:1/16
+Q:1/4=84
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:Em
+% intro
+V: Vocal
+"Em"z16|"Am"z8"D7"z4"F#7"z4|"G"z4"Am"z4"Em"z4"C"z4|"F#m7b5"z8"B7"z8|
+V: Ins
+BADEGFB,CEFG,A,GADB,|cBEFAGCDFGA,B,A^A^CE|BADEAGCDGFB,CEDCB,|FEA,CEFCA,^DEB,CF^DF,A,|
+% verse
+V: Vocal
+"Em"z8"C"z4"E7"z4|"Am"z8"D7"z4"F#7"z4|"G"z4"D"z4"Em"z8|"F#m7b5"z4"B7"z4"E7"z8|
+V: Ins
+B,A,GAG,A,EDE,F,CB,^G,B,ED|CB,AGA,B,FEF,G,DC^A,^CFE|B,A,GAA,G,FGG,F,EDE,F,CB,|F,E,A,C^D,E,CB,^G,B,=DCB,^G,B,D|
+% bridge
+V: Vocal
+"Am"z12"A7"z4|"Dm"z12"D7"z4|"Gm"z12"G7"z4|"Cm"z16|
+V: Ins
+E^DECA,B,CB,CA,F,^G,A,^CE=G|A^GA=FDE=FE=FDB,^CD^FA=c|d^cd_BGA_BA_BGEFG=FD=B,|GFG_ECD_ED_ECA,B,CD_E=F|
+% outro
+V: Vocal
+"Cm"z4"B7"z12|"Em"z16|"F#m7b5"z6"B7"z8z2|"B7"z8"Em"z8|
+V: Ins
+G_EC_EF^DB,^DAF^DFcAFA|B^ABGEFGFGE^C^DEG=AB|cBcAF^GA=GAF^DEFECA,|B,^DFAGF^DFECB,G,E,4|

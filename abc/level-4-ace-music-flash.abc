@@ -1,0 +1,110 @@
+X:1
+T:
+M:4/4
+L:1/16
+Q:1/4=150
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:Em
+% intro
+V: Vocal
+"Em"z16|"F#m7b5"z6"D7"z8z2|"G"z6"Am"z6"Em"z4|"F#m7b5"z8"B7"z8|
+V: Ins
+B^ABGEFGFGE^C^DEG=AB|cBcAF^GA=GAFD=F^FGA^A|B^ABGF^G=A=GECEFGFGE|FECA,F,A,CB,^DFAGF^DB,^D|
+V: Vocal
+"Em"z6"G"z6"E7"z4|"Am"z6"C"z6"A7"z4|"B7"z16|"Em"z16|
+V: Ins
+EFEGBAGAGBdcBcB^G|ABAcedcdcegfefe^c|^de^dcABcBcAFGAGF^D|E^DB,^A,B,G,E,^D,E,G,B,=A,G,F,E,=F,|
+% verse
+V: Vocal
+K:Bm
+"Bm"z6"G"z6"Bm"z4|"C#m7b5"z6"A7"z8z2|"D"z6"A7"z6"Em7b5"z4|"F#7"z16|
+V: Ins
+K:Bm
+F,E,DCDB,D,C,B,^A,B,G,B,,C,E,F,|G,F,E^DECE,=D,C=C^CA,C,D,E,=F,|F,E,F=F^FDE,F,GFECD,E,G,^A,|C,B,,G,F,ECB,G,^A,,C,E,F,^A,CEF|
+V: Vocal
+K:G
+"G"z6"Em"z6"G"z4|"Am"z6"F#m7b5"z8z2|"G"z8"D7"z8|"G"z4"E7"z12|
+V: Ins
+K:G
+d^cdBGAB^ABGEFGB=cd|e^decABcBcAF^GABc^c|d^cdBD^CDB,=cBcACB,CA,|B^ABGB,^A,B,^G,E,F,^G,B,DCB,^G,|
+% interlude
+V: Vocal
+K:Am
+"Am"z16|"Am"z4"Dm"z6"E7"z6|
+V: Ins
+K:Am
+A,,C,E,D,EFECC,D,CDCA,E,D,|A,B,E,F,FGFDF,E,DEDB,D,C,|
+V: Vocal
+K:Dm
+"E7"z2"A7"z2"Dm"z12|"Dm"z4"Gm"z6"A7"z6|"Dm"z4"C#7"z12|
+V: Ins
+K:Dm
+=B,^G,=G,A,A_BAFA,G,FGFDF,G,|DEA,B,BcBGB,A,GAE^CG^G|AFDF^GF^CF=B,^CF^G=B^GF^C|
+V: Vocal
+K:F#m
+"F#m"z16|"D"z12"D7"z4|"G#7"z16|
+V: Ins
+K:F#m
+F,A,=C^CFAc=c^cAF=F^FECA,|D,F,G,A,DFAGAFDCD=CA,F,|G,=CD^DFG=cAGF^DFAF^D=C|
+V: Vocal
+K:C#m
+"C#m"z4"G#m"z4"F#m"z4"E"z4|"B7"z4"C#m"z4"G#7"z8|"C#m"z6"Ab"z6"Eb7"z4|z2"Ab"z6"Eb7"z8|
+V: Ins
+K:C#m
+C=CGAB,^CAGA,B,GFG,A,FE|F,G,EDE,F,DCD,E,C=CG,F,D=C|CDEFGA=C_D_E=F=G_A_B,=C_D_E|=F=G_A,_B,=C_D_E=F=G,_A,_B,=C_D_E_d=d|
+V: Vocal
+K:Ab
+"Ab"z16|"Db"z6"Bbm"z8z2|"Ab"z6"Eb7"z6"Ab"z4|"Eb7"z16|
+V: Ins
+K:Ab
+e=decC_Dc=BcADEAGE=E|f=efdF_EdcdBDCB=ABd|e=decEF_dcdBFGc=BA=A|B=ABGEFGFEDB,CDB,G,B,|
+% bridge
+V: Vocal
+K:Ebm
+"Ebm"z16|"Fm7b5"z8"Db7"z8|"Bb7"z16|"F7"z16|
+V: Ins
+K:Ebm
+=A,B,G,F,E,=E,F,G,_E,=D,=B,,^C,=D,E,_A,=A,|B,CA,=G,F,_G,=G,A,F,=E,^C,=D,=E,F,=G,A,|=A,B,=G,_A,F,_G,=E,F,^C,=D,=E,F,=G,A,=A,B,|=B,=C=DE=EF^G=A=B=c=d_e=c_d=e_g|
+V: Vocal
+K:Bbm
+"Bbm"z8z2"Cm7b5"z6|"F7"z8z2"Bbm"z6|"Bbm"z6"Gb"z4"F7"z6|"Ebm"z8z2"C7"z6|
+V: Ins
+K:Bbm
+f=efdcdB=ABcgfg_e=de|c=Bc=df=ef_e=de_dcd_B=AB|F=EFDB,DCDB,G,B,=A,B,C_EF|GFGECE=DE_DB,=G,B,CD=E=G|
+V: Vocal
+K:Fm
+"Fm"z6z"Db"z8z|"C7"z16|"Fm"z12"G7"z4|
+V: Ins
+K:Fm
+c=BcAF=EFAGAFDCDCA,|=E,G,=A,B,D=EGBdcBG=EFG=E|c=Bc_B=AB_AGAF=EF=D=B,=D^F|
+V: Vocal
+K:Cm
+"Cm"z6"Ab"z8z2|"Dm7b5"z6"G7"z8z2|"Eb"z6"Fm"z8z2|"G7"z16|
+V: Ins
+K:Cm
+G,F,EDECE,D,C=B,CA,C,D,F,G,|A,G,F=EFDF,_E,D^CD=B,D,E,F,^F,|G,F,G^FGE=F,G,AGAFE,F,G,A,|D,F,^F,G,=B,D=FA=BAGFD=B,D^F|
+V: Vocal
+"Cm"z4"B7"z12|
+V: Ins
+GECE^F^D=B,^D=A,=B,^D^F=A^F^D=B,|
+% chorus
+V: Vocal
+K:Em
+"B7"z16|"B7"z16|"B7"z16|"B7"z8"B7"z8|
+V: Ins
+K:Em
+^D,F,A,C^D=DCA,F,A,C^DF=F^DC|A,C^DFA^GF^DC^DFAcBAF|^DFAc^d=dcAFAc^df=f^dc|Ac^dfa^gf^dB^d=gf^dga^a|
+V: Vocal
+"Em"z16|"F#m7b5"z6"D7"z8z2|"G"z6"Am"z6"Em"z4|"F#m7b5"z8"B7"z8|
+V: Ins
+b^abgefgfge^c^deg=ab|c'bc'af^ga=gafd=f^fga^a|b^abgf^g=a=gecefgfge|fecAFAcB^dfagf^dBA|
+V: Vocal
+"Em"z6"F#dim"z6"G"z4|z2"Am"z6"B"z6"C"z2|z4"D"z6"Em"z6|"F#dim"z6"B7"z8z2|
+V: Ins
+B,A,G,F,E,D,CB,A,G,F,E,DCB,A,|G,F,EDCB,A,G,FE^DCB,A,GF|E^DCB,AGFE=DCBAGFED|cBAGFE^dcBAGFCA,F,^A,|
+% outro
+V: Vocal
+"Em"z16|"Am"z6"F#m7b5"z8z2|"Em"z6"B7"z8z2|"Em"z16|
+V: Ins
+B^ABGG,=A,GFB,A,GEE^DG,B,|cBcAE,G,AGCB,AFFEA,B,|B^ABGF,=A,cAF^DCA,F,A,B,^D|E^DECB,^A,B,G,E,^D,E,C,B,,G,,=F,,E,,|
